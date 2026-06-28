@@ -6,16 +6,36 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "verify:posthog": "node scripts/verify-posthog.mjs",
+    "complete:profile": "node scripts/complete-profile-dev.mjs",
+    "verify:llm": "node scripts/verify-llm.mjs",
+    "verify:resume-extract": "node scripts/verify-resume-extract.mjs",
+    "verify:resume-extract-prod": "npx tsx scripts/verify-resume-extract-prod.ts",
+    "verify:resume-extract-storage": "npx tsx scripts/verify-resume-extract-storage.ts",
+    "verify:ai": "npm run verify:llm && npm run verify:resume-extract-prod && npm run verify:resume-extract-storage"
   },
   "dependencies": {
+    "@ai-sdk/groq": "^4.0.0",
+    "@ai-sdk/openai": "^4.0.1",
+    "@browserbasehq/sdk": "^2.14.1",
+    "@browserbasehq/stagehand": "^3.6.0",
+    "@insforge/sdk": "^1.4.2",
+    "@react-pdf/renderer": "^4.5.1",
+    "ai": "^7.0.3",
     "next": "16.2.9",
+    "pdf-parse": "^1.1.1",
+    "posthog-js": "^1.395.0",
+    "posthog-node": "^5.38.6",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "recharts": "^3.9.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/pdf-parse": "^1.1.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
